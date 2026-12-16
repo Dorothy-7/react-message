@@ -1,6 +1,7 @@
 import { MessageItem } from "./MessageItem";
+import { MessageInput } from "./MessageInput";
 
-export const MessageWindow = ({ chat, messages }) => {
+export const MessageWindow = ({ chat, messages, onSend }) => {
   return (
     <main className="flex flex-1 flex-col">
       <header className="border-b border-gray-200 p-4">
@@ -12,6 +13,7 @@ export const MessageWindow = ({ chat, messages }) => {
           <MessageItem key={message.id} message={message} />
         ))}
       </div>
+      <MessageInput onSend={onSend} />
     </main>
   );
 };

@@ -1,12 +1,28 @@
 import { useState } from "react";
 import { ChatList } from "./components/ChatList";
-import { dummyChats, dummyMessages } from "./data";
+import { dummyChats, dummyMessages, dummyUsers } from "./data";
 import { MessageWindow } from "./components/MessageWindow";
 
 function App() {
-  const [messages] = useState(dummyMessages);
+  const [messages, setMessages] = useState(dummyMessages);
   const [selectedChatId, setSelectedChatId] = useState(dummyChats[0].id);
   const selectedChat = dummyChats.find((chat) => chat.id === selectedChatId);
+  const currentUser = dummyUsers.find((user) => user.id === "current");
+
+  const handleSend = (content) => {
+    const newMessage = {
+      id: crypto.randomUUID(),
+      content: content,
+      timestamp: new Date(),
+      sender: currentUser,
+      isRead: true,
+    };
+
+    setMessages({
+      ...messages,
+      [selectedChatId]: [...messages[selectedChatId], newMessage],
+    });
+  };
 
   return (
     <div className="flex h-screen">
@@ -17,7 +33,11 @@ function App() {
         onSelect={setSelectedChatId}
       />
 
-      <MessageWindow chat={selectedChat} messages={messages[selectedChatId]} />
+      <MessageWindow
+        chat={selectedChat}
+        messages={messages[selectedChatId]}
+        onSend={handleSend}
+      />
     </div>
   );
 }
