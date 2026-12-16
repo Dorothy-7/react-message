@@ -1,11 +1,12 @@
-import "./App.css";
 import { useState } from "react";
 import { ChatList } from "./components/ChatList";
 import { dummyChats, dummyMessages } from "./data";
+import { MessageWindow } from "./components/MessageWindow";
 
 function App() {
   const [messages] = useState(dummyMessages);
   const [selectedChatId, setSelectedChatId] = useState(dummyChats[0].id);
+  const selectedChat = dummyChats.find((chat) => chat.id === selectedChatId);
 
   return (
     <div className="flex h-screen">
@@ -16,7 +17,7 @@ function App() {
         onSelect={setSelectedChatId}
       />
 
-      <main className="flex-1">メッセージウィンドウ</main>
+      <MessageWindow chat={selectedChat} messages={messages[selectedChatId]} />
     </div>
   );
 }
