@@ -29,7 +29,7 @@ export const MessageInput = ({ onSend }) => {
         type="button"
         onClick={handleSubmit}
         disabled={text.trim() === ""}
-        className="rounded-lg bg-blue-500 px-4 py-2 text-white hover:bg-blue-600"
+        className="rounded-lg bg-blue-500 px-4 py-2 text-white hover:bg-blue-600 disabled:opacity-50"
       >
         送信
       </button>

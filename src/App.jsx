@@ -24,6 +24,17 @@ function App() {
     });
   };
 
+  const handleDelete = (messageId) => {
+    if (!window.confirm("このメッセージは削除しますか")) return;
+
+    setMessages({
+      ...messages,
+      [selectedChatId]: messages[selectedChatId].filter(
+        (message) => message.id !== messageId,
+      ),
+    });
+  };
+
   return (
     <div className="flex h-screen">
       <ChatList
@@ -37,6 +48,7 @@ function App() {
         chat={selectedChat}
         messages={messages[selectedChatId]}
         onSend={handleSend}
+        onDelete={handleDelete}
       />
     </div>
   );

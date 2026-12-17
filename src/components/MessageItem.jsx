@@ -1,6 +1,6 @@
 import { format } from "date-fns";
 
-export const MessageItem = ({ message }) => {
+export const MessageItem = ({ message, onDelete }) => {
   const isMine = message.sender.id === "current";
 
   return (
@@ -23,6 +23,17 @@ export const MessageItem = ({ message }) => {
         </div>
         <p className="whitespace-pre-wrap">{message.content}</p>
       </div>
+      {isMine && (
+        <div className="mt-1 flex gap-3 text-xs">
+          <button
+            type="button"
+            onClick={() => onDelete(message.id)}
+            className="text-red-500 hover:underline"
+          >
+            削除
+          </button>
+        </div>
+      )}
     </div>
   );
 };
