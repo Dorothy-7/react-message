@@ -1,13 +1,15 @@
 import { useState } from "react";
 import { ChatList } from "./components/ChatList";
-import { dummyChats, dummyMessages, dummyUsers } from "./data";
+import { EditModal } from "./components/EditModal";
 import { MessageWindow } from "./components/MessageWindow";
+import { dummyChats, dummyMessages, dummyUsers } from "./data";
 
 function App() {
   const [messages, setMessages] = useState(dummyMessages);
   const [selectedChatId, setSelectedChatId] = useState(dummyChats[0].id);
   const selectedChat = dummyChats.find((chat) => chat.id === selectedChatId);
   const currentUser = dummyUsers.find((user) => user.id === "current");
+  const [editingMessage, setEditingMessage] = useState(null);
 
   const handleSend = (content) => {
     const newMessage = {
@@ -35,6 +37,18 @@ function App() {
     });
   };
 
+  const handleEdit = (newContent) => {
+    setMessages({
+      ...messages,
+      [selectedChatId]: messages[selectedChatId].map((message) =>
+        message.id === editingMessage.id
+          ? { ...message, content: newContent }
+          : message,
+      ),
+    });
+    setEditingMessage(null);
+  };
+
   return (
     <div className="flex h-screen">
       <ChatList
@@ -49,7 +63,15 @@ function App() {
         messages={messages[selectedChatId]}
         onSend={handleSend}
         onDelete={handleDelete}
+        onEdit={setEditingMessage}
       />
+      {editingMessage && (
+        <EditModal
+          message={editingMessage}
+          onSave={handleEdit}
+          onClose={() => setEditingMessage(null)}
+        />
+      )}
     </div>
   );
 }
